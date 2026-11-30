@@ -103,7 +103,7 @@ curl -X POST "https://api.fiscalapi.com.br/api/consultar-car-entorno" \
   "request_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "consultado_em": "2026-11-30T10:15:00-03:00",
   "source_status": { "status": "success" },
-  "encontrado": null,
+  "encontrado": true,
   "recorte": [-49.3645, -27.7127, -49.3589, -27.7079],
   "pagina": 1,
   "tem_mais": false,
@@ -191,7 +191,7 @@ curl -X GET "https://api.fiscalapi.com.br/api/consultar-car-demonstrativo?codigo
 | `codigo` | string | Sim | Codigo do CAR |
 | `force_fresh` | boolean | Nao | Ignora o cache e refaz o cruzamento |
 
-O resultado vem da **sobreposicao** entre o poligono do CAR e o mapa do registro de imoveis (ONR) e das parcelas SIGEF. Nao e a lista de matriculas que o proprietario declarou: essas saem no [recibo](#recibo), em `matriculas`.
+Nenhuma das duas listas e a matricula declarada no CAR: essa so consta no recibo do proprietario, que voce le em [`/api/ler-recibo-car`](#recibo).
 
 ```bash
 curl -X GET "https://api.fiscalapi.com.br/api/consultar-car-matriculas?codigo=SC-4200705-AB12AB12AB12AB12AB12AB12AB12AB12" \
@@ -221,14 +221,14 @@ curl -X GET "https://api.fiscalapi.com.br/api/consultar-car-matriculas?codigo=SC
   ],
   "sobreposicao": [],
   "sobreposicao_truncada": false,
-  "aviso": ""
+  "aviso": "Sobreposição registral indica matrículas cuja poligonal publicada cruza o CAR. Não é a matrícula declarada no CAR, que só consta no recibo do proprietário. Use /api/ler-recibo-car para ler o recibo."
 }
 ```
 
 | Campo | Descricao |
 |-------|-----------|
-| `vinculadas` | Matriculas do registro cujo mapa coincide com o imovel (`tipo: vinculada_no_registro`) |
-| `sobreposicao` | Matriculas e parcelas que apenas se sobrepoem a parte do imovel (`tipo: sobreposicao_registral`) |
+| `vinculadas` | Matriculas vinculadas ao CAR pelo Registro de Imoveis (`tipo: vinculada_no_registro`). As fracoes ficam em 0 quando a matricula nao tem poligono |
+| `sobreposicao` | Matriculas cuja poligonal publicada cruza o CAR em pelo menos 5% (de qualquer um dos lados), ate 20, com a fracao de cada lado (`tipo: sobreposicao_registral`) |
 | `fracao_do_car` | Parte do imovel do CAR coberta pela matricula (0 a 1) |
 | `fracao_da_matricula` | Parte da matricula dentro do imovel do CAR (0 a 1) |
 | `sobreposicao_truncada` | `true` quando a lista de sobreposicao foi cortada |
@@ -282,7 +282,7 @@ curl -X POST "https://api.fiscalapi.com.br/api/ler-recibo-car" \
 
 ## Erros
 
-O erro traz o codigo em `error` (veja [erros](../erros.md)).
+O corpo do erro e `application/problem+json`: o codigo vem em `title` (por exemplo `"title": "CODIGO_CAR_INVALIDO"`), o texto em `detail` e tambem vem `status` e `request_id`. Veja [erros](../erros.md).
 
 | HTTP | Codigo | Quando |
 |------|--------|--------|

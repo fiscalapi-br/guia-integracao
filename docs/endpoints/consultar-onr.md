@@ -140,7 +140,7 @@ curl -X GET "https://api.fiscalapi.com.br/api/consultar-onr-circunscricao?lat=-2
 
 ## Erros
 
-O erro traz o codigo em `error` (veja [erros](../erros.md)).
+O corpo do erro e `application/problem+json`: o codigo vem em `title` (por exemplo `"title": "PARAMETRO_INVALIDO"`), o texto em `detail` e tambem vem `status` e `request_id`. Veja [erros](../erros.md).
 
 | HTTP | Codigo | Quando |
 |------|--------|--------|
