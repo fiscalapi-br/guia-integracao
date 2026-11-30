@@ -73,7 +73,7 @@ Use **um** modo de busca por chamada:
 | `pagina` | integer | Pagina, de 1 a 50 |
 | `geometria_saida` | string | `completa` (padrao) ou `nenhuma`, que omite os poligonos |
 
-A area de `lat` + `lng` ou `bbox` vai ate 0,25 x 0,25 grau depois do raio. Em area de divisa, o `limite` e dividido entre os estados e `tem_mais: true` diz que algum estado tem mais imoveis. Sem cache.
+A area de `lat` + `lng` ou `bbox` vai ate 0,25 x 0,25 grau depois do raio. Em area de divisa, o `limite` e dividido entre os estados e `tem_mais: true` diz que algum estado tem mais imoveis. No modo por codigo, o CAR de referencia abre a pagina 1 (que pode ter limite + 1 itens) e nao se repete nas paginas seguintes. Sem cache.
 
 ```bash
 curl -X GET "https://api.fiscalapi.com.br/api/consultar-car-entorno?lat=-27.7116&lng=-49.3634&raio_m=500&limite=200&geometria_saida=nenhuma" \
