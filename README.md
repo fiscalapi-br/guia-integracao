@@ -35,6 +35,8 @@ Ideal para ERPs, plataformas de emissao de NF-e, sistemas contabeis, agritechs e
 | `GET /api/certidoes-todas` | Todas as certidoes (estaduais + federais) de uma vez | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
 | `GET /api/consultar-cnir` | Imoveis rurais CNIR/CAFIR | [Ver docs](docs/endpoints/consultar-cnir.md) |
 | `GET /api/consultar-sigef` | Parcelas SIGEF (INCRA) | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
+| `GET /api/consultar-car-imovel`, `GET`/`POST /api/consultar-car-entorno`, `GET /api/consultar-car-demonstrativo`, `GET /api/consultar-car-matriculas`, `POST /api/ler-recibo-car` | CAR (Cadastro Ambiental Rural): imovel com poligono, entorno, demonstrativo, matriculas e leitura do recibo | [Ver docs](docs/endpoints/consultar-car.md) |
+| `GET /api/consultar-onr-imovel`, `GET /api/consultar-onr-entorno`, `GET /api/consultar-onr-circunscricao` | ONR (Registro de Imoveis): imovel por identificador, entorno e cartorio competente | [Ver docs](docs/endpoints/consultar-onr.md) |
 | `POST /api/consultar-nfe-xml` | XML completo (nfeProc) da NF-e pela chave de acesso, com o seu certificado A1 | [Ver pagina](https://fiscalapi.com.br/nfe-por-chave/) |
 | `POST /api/consultar-cte-xml` | XML completo (cteProc) do CT-e, CT-e OS ou GTV-e pela chave de acesso, com o seu certificado A1 | [Ver pagina](https://fiscalapi.com.br/cte-por-chave/) |
 | `POST /api/monitor-nfe/chaves` | Monitor de NF-e: acompanha a nota na SEFAZ por ate 180 dias e avisa no seu webhook quando ela e cancelada, denegada ou recebe evento. Sem certificado | [Ver docs](docs/endpoints/monitor-nfe.md) |
@@ -117,7 +119,7 @@ Detalhes completos em [docs/autenticacao.md](docs/autenticacao.md).
 - **ERP/Contabilidade**: Automatizar consultas que hoje sao feitas manualmente nos portais SEFAZ
 - **Contas a pagar e recebimento**: Saber na hora quando uma NF-e recebida ou emitida e cancelada (Monitor de NF-e com webhook)
 - **Faturamento de servicos**: Emitir a NFS-e do padrao nacional direto do seu sistema, com o certificado da empresa e o resultado por webhook
-- **Credito rural**: Consultar imoveis rurais no CNIR/CAFIR para analise de credito
+- **Credito rural**: Consultar imoveis rurais no CNIR/CAFIR, no CAR e no registro de imoveis (ONR) para analise de credito
 
 ## Limites e Planos
 
