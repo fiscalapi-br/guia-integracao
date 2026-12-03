@@ -68,3 +68,5 @@ curl -X GET "https://api.fiscalapi.com.br/api/consultar-cnpj?cnpj=12345678000195
 | `endereco` | Endereco completo |
 | `qsa` | Quadro de socios e administradores |
 | `porte` | Porte da empresa |
+| `regime_tributario` | Declaracao anual da empresa a Receita (ECF), por ano: `ano`, `forma_de_tributacao`, `quantidade_de_escrituracoes` e `cnpj_da_scp` (preenchido quando a linha e de sociedade em conta de participacao). Pode vir vazio |
+| `enquadramento_tributario` | Regime tributario da empresa: `irpj` ("SIMPLES NACIONAL" e "MEI" vem da base mensal da Receita Federal; "LUCRO PRESUMIDO", "LUCRO REAL", "IMUNE DE IRPJ" e outros vem da ultima declaracao anual, a ECF), `ano_calendario`, `fonte` (`base_mensal` ou `ecf`) e `produtor_rural_pf` (`true` quando a natureza juridica e produtor rural pessoa fisica). `irpj`, `ano_calendario` e `fonte` vem nulos quando nao ha declaracao recente e na consulta com `force_fresh=true`. Pode vir ausente |
