@@ -42,6 +42,7 @@ Ideal para ERPs, plataformas de emissao de NF-e, sistemas contabeis, agritechs e
 | `POST /api/monitor-nfe/chaves` | Monitor de NF-e: acompanha a nota na SEFAZ por ate 180 dias e avisa no seu webhook quando ela e cancelada, denegada ou recebe evento. Sem certificado | [Ver docs](docs/endpoints/monitor-nfe.md) |
 | `POST /api/nfse/notas` | Emissao de NFS-e Nacional com o certificado A1 da sua empresa: empresas, certificado, emitir, consultar, cancelar, substituir, XML, DANFSe e webhook assinado. Homologacao gratis | [Ver docs](docs/endpoints/emissao-nfse.md) |
 | `POST /api/consultar-difal-saida` | DIFAL de saida (Beta): NF-e com DIFAL e FCP, situacao da guia e valor em aberto por UF de destino (AC, AP, DF, GO, MS, MT, RR, RS, SC, SE), com o certificado A1 do emitente | [Ver docs](https://docs.fiscalapi.com.br/docs/difal/consultar-difal-saida) |
+| `POST /api/triagem-ibs-cbs-produtor` | Triagem IBS/CBS do produtor rural pelo CPF (no corpo, nunca na URL): nivel de indicio de 1 a 4, motivos com base legal, perguntas ao produtor e quando reverificar. Com a declaracao do produtor, o nivel 1 traz a condicao e a data. Nao substitui o cadastro oficial | [Ver docs](https://docs.fiscalapi.com.br/docs/triagem-ibs-cbs/produtor-rural) |
 
 ## Inicio Rapido
 
