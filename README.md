@@ -20,29 +20,31 @@ Ideal para ERPs, plataformas de emissao de NF-e, sistemas contabeis, agritechs e
 
 ## Endpoints Disponiveis
 
-| Endpoint | Descricao | Docs |
+| Endpoint | Descrição | Docs |
 |----------|-----------|------|
-| `GET /api/consultar` | Consulta IE por UF (CPF, CNPJ ou IE) | [Ver docs](docs/endpoints/consultar-ie.md) |
-| `GET /api/consultar-ie-todos` | Consulta IE em todos os estados | [Ver docs](docs/endpoints/consultar-ie-todos.md) |
-| `GET /api/consultar-cnpj` | Consulta CNPJ na Receita Federal | [Ver docs](docs/endpoints/consultar-cnpj.md) |
-| `GET /api/consultar-simples-nacional` | Situacao no Simples Nacional e SIMEI | [Ver docs](docs/endpoints/consultar-simples-nacional.md) |
-| `GET /api/consultar-nfse` | NFS-e (padrao nacional) por chave de acesso, sem certificado | [Ver docs](docs/endpoints/consultar-nfse.md) |
-| `GET /api/consultar-cnd` | CND Estadual (ICMS) por UF | [Ver docs](docs/endpoints/consultar-cnd.md) |
-| `GET /api/consultar-cnd-todos` | CND em todos os estados | [Ver docs](docs/endpoints/consultar-cnd-todos.md) |
-| `GET /api/consultar-cnd-federal` | CND Federal (Receita Federal + PGFN) | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
-| `GET /api/consultar-cndt` | CNDT trabalhista (TST) | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
-| `GET /api/consultar-crf-fgts` | CRF/FGTS (Caixa) | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
-| `GET /api/certidoes-todas` | Todas as certidoes (estaduais + federais) de uma vez | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
-| `GET /api/consultar-cnir` | Imoveis rurais CNIR/CAFIR | [Ver docs](docs/endpoints/consultar-cnir.md) |
-| `GET /api/consultar-sigef` | Parcelas SIGEF (INCRA) | [docs.fiscalapi.com.br](https://docs.fiscalapi.com.br) |
-| `GET /api/consultar-car-imovel`, `GET`/`POST /api/consultar-car-entorno`, `GET /api/consultar-car-demonstrativo`, `GET /api/consultar-car-matriculas`, `POST /api/ler-recibo-car` | CAR (Cadastro Ambiental Rural): imovel com poligono, entorno, demonstrativo, matriculas e leitura do recibo | [Ver docs](docs/endpoints/consultar-car.md) |
-| `GET /api/consultar-onr-imovel`, `GET /api/consultar-onr-entorno`, `GET /api/consultar-onr-circunscricao` | ONR (Registro de Imoveis): imovel por identificador, entorno e cartorio competente | [Ver docs](docs/endpoints/consultar-onr.md) |
-| `POST /api/consultar-nfe-xml` | XML completo (nfeProc) da NF-e pela chave de acesso, com o seu certificado A1 | [Ver pagina](https://fiscalapi.com.br/nfe-por-chave/) |
-| `POST /api/consultar-cte-xml` | XML completo (cteProc) do CT-e, CT-e OS ou GTV-e pela chave de acesso, com o seu certificado A1 | [Ver pagina](https://fiscalapi.com.br/cte-por-chave/) |
-| `POST /api/monitor-nfe/chaves` | Monitor de NF-e: acompanha a nota na SEFAZ por ate 180 dias e avisa no seu webhook quando ela e cancelada, denegada ou recebe evento. Sem certificado | [Ver docs](docs/endpoints/monitor-nfe.md) |
-| `POST /api/nfse/notas` | Emissao de NFS-e Nacional com o certificado A1 da sua empresa: empresas, certificado, emitir, consultar, cancelar, substituir, XML, DANFSe e webhook assinado. Homologacao gratis | [Ver docs](docs/endpoints/emissao-nfse.md) |
-| `POST /api/consultar-difal-saida` | DIFAL de saida (Beta): NF-e com DIFAL e FCP, situacao da guia e valor em aberto por UF de destino (AC, AP, DF, GO, MS, MT, RR, RS, SC, SE), com o certificado A1 do emitente | [Ver docs](https://docs.fiscalapi.com.br/docs/difal/consultar-difal-saida) |
-| `POST /api/triagem-ibs-cbs-produtor` | Triagem IBS/CBS do produtor rural pelo CPF (no corpo, nunca na URL): nivel de indicio de 1 a 4, motivos com base legal, perguntas ao produtor e quando reverificar. Com a declaracao do produtor, o nivel 1 traz a condicao e a data. Nao substitui o cadastro oficial | [Ver docs](https://docs.fiscalapi.com.br/docs/triagem-ibs-cbs/produtor-rural) |
+| `GET /api/consultar` | [Inscrição estadual](https://fiscalapi.com.br/consulta-inscricao-estadual/) por UF (CPF, CNPJ ou IE) | [Guia](docs/endpoints/consultar-ie.md) · [Documentação](https://docs.fiscalapi.com.br/docs/consulta-ie/consultar-ie) |
+| `GET /api/consultar-ie-todos` | Inscrição estadual em todos os estados | [Guia](docs/endpoints/consultar-ie-todos.md) · [Documentação](https://docs.fiscalapi.com.br/docs/consulta-ie/consultar-ie-todos) |
+| `GET /api/consultar-cnpj` | [CNPJ na Receita Federal](https://fiscalapi.com.br/consulta-cnpj/), com o [regime tributário](https://fiscalapi.com.br/consulta-regime-tributario-cnpj/) | [Guia](docs/endpoints/consultar-cnpj.md) · [Documentação](https://docs.fiscalapi.com.br/docs/enriquecimento/consultar-cnpj) |
+| `GET /api/consultar-simples-nacional` | Situação no [Simples Nacional](https://fiscalapi.com.br/consulta-simples-nacional/) e SIMEI | [Guia](docs/endpoints/consultar-simples-nacional.md) · [Documentação](https://docs.fiscalapi.com.br/docs/enriquecimento/consultar-simples-nacional) |
+| `GET /api/consultar-cnd` | [CND estadual](https://fiscalapi.com.br/cnd-estadual/) (ICMS) por UF | [Guia](docs/endpoints/consultar-cnd.md) · [Documentação](https://docs.fiscalapi.com.br/docs/cnd/consultar-cnd) |
+| `GET /api/consultar-cnd-todos` | CND estadual em todos os estados | [Guia](docs/endpoints/consultar-cnd-todos.md) · [Documentação](https://docs.fiscalapi.com.br/docs/cnd/consultar-cnd-todos) |
+| `GET /api/consultar-cnd-federal` | [CND Federal](https://fiscalapi.com.br/cnd-federal/) (Receita Federal + PGFN) | [Documentação](https://docs.fiscalapi.com.br/docs/certidoes-federais/consultar-cnd-federal) |
+| `GET /api/consultar-cndt` | [CNDT](https://fiscalapi.com.br/cndt/) trabalhista (TST) | [Documentação](https://docs.fiscalapi.com.br/docs/certidoes-federais/consultar-cndt) |
+| `GET /api/consultar-crf-fgts` | [CRF/FGTS](https://fiscalapi.com.br/crf-fgts/) (Caixa) | [Documentação](https://docs.fiscalapi.com.br/docs/certidoes-federais/consultar-crf-fgts) |
+| `GET /api/certidoes-todas` | [Todas as certidões](https://fiscalapi.com.br/certidoes/) (estaduais + federais) de uma vez | [Documentação](https://docs.fiscalapi.com.br/docs/certidoes-federais/certidoes-todas) |
+| `POST /api/consultar-nfe-xml` | [XML completo da NF-e](https://fiscalapi.com.br/nfe-por-chave/) (nfeProc) pela chave de acesso, com o seu certificado A1 | [Documentação](https://docs.fiscalapi.com.br/docs/nfe/consultar-nfe-chave) |
+| `POST /api/consultar-nfe-xml-sem-certificado` | [XML da NF-e sem certificado](https://fiscalapi.com.br/xml-nfe-sem-certificado/) (modelo 55), só com a chave de acesso. Traz os mesmos dados da nota autorizada; não serve para validar a assinatura | [Documentação](https://docs.fiscalapi.com.br/docs/nfe/consultar-nfe-xml-sem-certificado) |
+| `POST /api/consultar-nfce`, `POST /api/consultar-nfce-situacao` | [NFC-e por chave](https://fiscalapi.com.br/consulta-nfce/) (cupom fiscal eletrônico, modelo 65), sem certificado: a nota completa ou só a situação, autorizada ou cancelada | [Exemplo](#consultar-nfc-e-pela-chave) · [Nota completa](https://docs.fiscalapi.com.br/docs/nfce/consultar-nfce) · [Situação](https://docs.fiscalapi.com.br/docs/nfce/consultar-nfce-situacao) |
+| `POST /api/consultar-cte-xml` | [XML completo do CT-e](https://fiscalapi.com.br/cte-por-chave/) (cteProc), CT-e OS ou GTV-e pela chave de acesso, com o seu certificado A1 | [Documentação](https://docs.fiscalapi.com.br/docs/cte/consultar-cte-xml) |
+| `GET /api/consultar-nfse` | [NFS-e por chave](https://fiscalapi.com.br/consulta-nfse/) (padrão nacional), sem certificado | [Guia](docs/endpoints/consultar-nfse.md) · [Documentação](https://docs.fiscalapi.com.br/docs/nfse/consultar-nfse) |
+| `POST /api/nfse/notas` | [Emissão de NFS-e](https://fiscalapi.com.br/emissao-nfse/) Nacional com o certificado A1 da sua empresa: empresas, certificado, emitir, consultar, cancelar, substituir, XML, DANFSe e webhook assinado. Homologação grátis | [Guia](docs/endpoints/emissao-nfse.md) · [Documentação](https://docs.fiscalapi.com.br/docs/emissao-nfse/visao-geral) |
+| `POST /api/monitor-nfe/chaves` | [Monitor de NF-e](https://fiscalapi.com.br/monitor-nfe/): acompanha a nota na SEFAZ por até 180 dias e avisa no seu webhook quando ela é cancelada, denegada ou recebe evento. Sem certificado | [Guia](docs/endpoints/monitor-nfe.md) · [Documentação](https://docs.fiscalapi.com.br/docs/monitor-nfe/visao-geral) |
+| `POST /api/consultar-difal-saida` | [DIFAL de saída](https://fiscalapi.com.br/consulta-difal/) (Beta): NF-e com DIFAL e FCP, situação da guia e valor em aberto por UF de destino (AC, AP, DF, GO, MS, MT, RR, RS, SC, SE), com o certificado A1 do emitente | [Documentação](https://docs.fiscalapi.com.br/docs/difal/consultar-difal-saida) |
+| `GET /api/consultar-cnir` | [Imóveis rurais no CNIR/CAFIR](https://fiscalapi.com.br/cnir-cafir/) | [Guia](docs/endpoints/consultar-cnir.md) · [Documentação](https://docs.fiscalapi.com.br/docs/cnir/imoveis-rurais) |
+| `GET /api/consultar-sigef` | Parcelas SIGEF (INCRA) | [Documentação](https://docs.fiscalapi.com.br/docs/sigef/parcelas) |
+| `GET /api/consultar-car-imovel`, `GET`/`POST /api/consultar-car-entorno`, `GET /api/consultar-car-demonstrativo`, `GET /api/consultar-car-matriculas`, `POST /api/ler-recibo-car` | [CAR](https://fiscalapi.com.br/consulta-car/) (Cadastro Ambiental Rural): imóvel com polígono, entorno, demonstrativo, matrículas e leitura do recibo | [Guia](docs/endpoints/consultar-car.md) · [Documentação](https://docs.fiscalapi.com.br/docs/car/imovel) |
+| `GET /api/consultar-onr-imovel`, `GET /api/consultar-onr-entorno`, `GET /api/consultar-onr-circunscricao` | [ONR](https://fiscalapi.com.br/consulta-onr/) (Registro de Imóveis): imóvel por identificador, entorno e cartório competente | [Guia](docs/endpoints/consultar-onr.md) · [Documentação](https://docs.fiscalapi.com.br/docs/onr/imovel) |
+| `POST /api/triagem-ibs-cbs-produtor` | [Triagem IBS/CBS do produtor rural](https://fiscalapi.com.br/triagem-ibs-cbs-produtor-rural/) pelo CPF (no corpo, nunca na URL): nível de indício de 1 a 4, motivos com base legal, perguntas ao produtor e quando reverificar. Com a declaração do produtor, o nível 1 traz a condição e a data. Não substitui o cadastro oficial | [Documentação](https://docs.fiscalapi.com.br/docs/triagem-ibs-cbs/produtor-rural) |
 
 ## Inicio Rapido
 
@@ -82,6 +84,26 @@ curl -X GET "https://api.fiscalapi.com.br/api/consultar?uf=MT&cpf=12345678909" \
   ]
 }
 ```
+
+## Consultar NFC-e pela chave
+
+A NFC-e é o cupom fiscal eletrônico (modelo 65). Basta a chave de acesso de 44 dígitos do cupom:
+
+```bash
+curl --max-time 100 -X POST "https://api.fiscalapi.com.br/api/consultar-nfce" \
+  -H "X-API-Key: $FISCALAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"chave":"35261199999999000191650010000000011000000017"}'
+```
+
+A chave de acesso do exemplo é fictícia: com a [chave de homologação](https://docs.fiscalapi.com.br/docs/getting-started/homologacao) (`fapi_test_`), ela devolve um cupom de teste, sem custo. Trate a resposta pelo campo `status`: em `ok`, `situacao.codigo` vem `autorizada` ou `cancelada` (ou `desconhecida`, se não deu para conferir na hora) e `nota` traz `emitente`, `itens`, `valor_total` e `pagamentos`. Os outros valores são `nao_encontrado`, `erro` e `uf_indisponivel`.
+
+| Rota | O que volta | Estados | Starter | Pro | Enterprise |
+|---|---|---|---|---|---|
+| [`POST /api/consultar-nfce`](https://docs.fiscalapi.com.br/docs/nfce/consultar-nfce) | Nota completa: emitente, itens, totais, pagamentos e situação | 24 (em AC, ES e RR, só a situação) | R$ 0,20 | R$ 0,13 | R$ 0,07 |
+| [`POST /api/consultar-nfce-situacao`](https://docs.fiscalapi.com.br/docs/nfce/consultar-nfce-situacao) | Se o cupom existe, está autorizado ou foi cancelado | 27 | R$ 0,04 | R$ 0,025 | R$ 0,01 |
+
+Preço por nota encontrada, com os créditos do plano. Nota não encontrada e falha não são cobradas. As duas rotas cobrem, em geral, notas dos últimos 6 meses; em SC e na PB, a nota completa vai até 5 anos. Limite por conta: 30 consultas por minuto e 6 ao mesmo tempo, somando as duas rotas.
 
 ## Exemplos por Linguagem
 
